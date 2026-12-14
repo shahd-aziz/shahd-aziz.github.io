@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Icon from '../components/Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} path="/contact" title={t('page.contact.title')} description={t('page.contact.intro')}>
+  <PageHeader number="07" label={t('page.contact.label')} title={t('page.contact.title')} intro={t('page.contact.intro')} />
+
+  <section class="section">
+    <div class="container">
+      <a class="mail" href={`mailto:${site.email}`} data-reveal>
+        <span class="mail-text" dir="ltr">{site.email}</span>
+        <Icon name="arrow" size={40} />
+      </a>
+      <div class="links" data-reveal>
+        <SocialLinks lang={lang} large />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mail {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    background: var(--copper); color: var(--plum); text-decoration: none;
+    border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 3rem);
+    transition: background-color 300ms var(--ease);
+  }
+  .mail:hover { background: var(--plum); color: var(--sand); }
+  .mail-text {
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    font-size: clamp(1.4rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; overflow-wrap: anywhere;
+  }
+  .links { margin-top: 2.5rem; }
+</style>

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "websites",
+    "order": 1,
+    "title": { "en": "Websites", "ar": "المواقع" },
+    "text": {
+      "en": "Personal and business websites, designed and built from scratch.",
+      "ar": "مواقع شخصية وتعريفية للأعمال، تصميم وتطوير من الصفر."
+    },
+    "includes": {
+      "en": ["Design that fits you, not a template", "Arabic and English, with proper right-to-left layout", "Fast and comfortable on phones", "Help publishing it online"],
+      "ar": ["تصميم يناسبك، لا قالب جاهز", "بالعربية والإنجليزية، مع اتجاه صحيح من اليمين لليسار", "سريع ومريح على الجوال", "مساعدة في نشره على الإنترنت"]
+    }
+  },
+  {
+    "id": "electronics",
+    "order": 2,
+    "title": { "en": "Electronics and prototypes", "ar": "الإلكترونيات والنماذج الأولية" },
+    "text": {
+      "en": "Small builds with Arduino or ESP32 that turn an idea into a working first version.",
+      "ar": "مشاريع صغيرة باستخدام Arduino أو ESP32 تحوّل الفكرة إلى نسخة أولى تعمل."
+    },
+    "includes": {
+      "en": ["Reading sensors", "Driving motors, pumps and fans", "Simple automation", "Circuit simulation before building"],
+      "ar": ["قراءة الحساسات", "تشغيل المحركات والمضخات والمراوح", "أتمتة بسيطة", "محاكاة الدائرة قبل بنائها"]
+    }
+  },
+  {
+    "id": "students",
+    "order": 3,
+    "title": { "en": "Project guidance for students", "ar": "إرشاد الطلاب في مشاريعهم" },
+    "text": {
+      "en": "Help understanding and planning your own engineering project.",
+      "ar": "مساعدة في فهم مشروعك الهندسي والتخطيط له."
+    },
+    "includes": {
+      "en": ["Understanding how a circuit works", "Debugging Arduino and ESP32 code", "Choosing components", "Planning the project step by step"],
+      "ar": ["فهم طريقة عمل الدائرة", "تتبّع أخطاء أكواد Arduino وESP32", "اختيار المكونات", "التخطيط للمشروع خطوة بخطوة"]
+    },
+    "note": {
+      "en": "I help you understand and build your own project; I don’t submit work on anyone’s behalf.",
+      "ar": "أساعدك على فهم مشروعك وبنائه بنفسك، ولا أسلّم أعمالًا نيابة عن أحد."
+    }
+  }
+]

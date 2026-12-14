@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const projects = await getProjects();
+const projectById = new Map(projects.map((p) => [p.id, p]));
+---
+<BaseLayout lang={lang} path="/skills" title={t('page.skills.title')} description={t('page.skills.intro')}>
+  <PageHeader number="04" label={t('page.skills.label')} title={t('page.skills.title')} intro={t('page.skills.intro')} />
+
+  <section class="section">
+    <div class="container">
+      <ol class="groups">
+        {groups.map((g, i) => (
+          <li class="group" data-reveal>
+            <span class="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="content">
+              <h2>{g.data.group[lang]}</h2>
+              <ul class="items">{g.data.items.map((item) => <li class="tag">{item}</li>)}</ul>
+              {g.data.projects.length > 0 && (
+                <p class="used">
+                  <span class="label">{t('page.skills.usedIn')}</span>{' '}
+                  {g.data.projects
+                    .map((id) => projectById.get(id))
+                    .filter(Boolean)
+                    .map((p, j, arr) => (
+                      <>
+                        <a href={localizePath(`/${p!.data.direction}/${p!.id}`, lang)}>{p!.data.title[lang]}</a>
+                        {j < arr.length - 1 ? (lang === 'ar' ? '، ' : ', ') : ''}
+                      </>
+                    ))}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CallToAction lang={lang} />
+</BaseLayout>
+
+<style>
+  .groups { list-style: none; margin: 0; padding: 0; }
+  .group { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.8rem; border-top: 1px solid var(--line); }
+  .group:last-child { border-bottom: 1px solid var(--line); }
+  .idx { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-size: var(--step-3); font-weight: 800; color: var(--copper); line-height: 1; direction: ltr; }
+  h2 { font-size: var(--step-2); margin-bottom: 0.9rem; }
+  .items { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .items .tag { font-size: 0.88rem; background: var(--sand-deep); border-color: transparent; }
+  .used { margin: 1rem 0 0; color: var(--text-soft); }
+  .used .label { margin-inline-end: 0.4rem; }
+  .used a { color: var(--plum); font-weight: 600; }
+  .group:hover .idx { color: var(--plum); transition: color 300ms var(--ease); }
+  @media (max-width: 600px) { .group { grid-template-columns: 1fr; gap: 0.3rem; } }
+</style>

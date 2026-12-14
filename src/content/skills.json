@@ -1,0 +1,72 @@
+[
+  {
+    "id": "automation",
+    "order": 1,
+    "group": { "en": "Industrial automation", "ar": "الأتمتة الصناعية" },
+    "items": ["Siemens S7-1200", "TIA Portal", "Ladder Logic", "Timers, counters, edge detection", "S7-PLCSIM", "Factory I/O"],
+    "projects": ["filling-packaging-line"]
+  },
+  {
+    "id": "hydraulics",
+    "order": 2,
+    "group": { "en": "Hydraulics and pneumatics", "ar": "الهيدروليك والهوائيات" },
+    "items": ["Automation Studio", "Hydraulic circuits", "Pneumatic actuators with limit-switch interlocks"],
+    "projects": ["hydraulic-excavator", "filling-packaging-line"]
+  },
+  {
+    "id": "microcontrollers",
+    "order": 3,
+    "group": { "en": "Microcontrollers", "ar": "المتحكمات الدقيقة" },
+    "items": ["Arduino Uno", "ESP32", "C/C++"],
+    "projects": ["cleaning-robot", "liquid-level-control", "wire-bending-machine", "smart-home-model"]
+  },
+  {
+    "id": "electronics",
+    "order": 4,
+    "group": { "en": "Electronics", "ar": "الإلكترونيات" },
+    "items": ["Rectifiers and regulators", "555 timer PWM", "MOSFET switching", "433 MHz RF", "Motor drivers", "Buck converters", "Soldering"],
+    "projects": ["power-supply", "smart-home-model", "cleaning-robot"]
+  },
+  {
+    "id": "logic",
+    "order": 5,
+    "group": { "en": "Digital logic", "ar": "الدوائر المنطقية" },
+    "items": ["Logic gates", "JK flip-flops", "Counters"],
+    "projects": ["logic-security-system"]
+  },
+  {
+    "id": "sensors",
+    "order": 6,
+    "group": { "en": "Sensors and actuators", "ar": "الحساسات والمشغّلات" },
+    "items": ["Ultrasonic", "IR", "Thermistor", "DC, servo and stepper motors", "Pumps and fans"],
+    "projects": ["cleaning-robot", "liquid-level-control", "wire-bending-machine"]
+  },
+  {
+    "id": "simulation",
+    "order": 7,
+    "group": { "en": "Simulation and analysis", "ar": "المحاكاة والتحليل" },
+    "items": ["Proteus", "Multisim", "MATLAB", "Simulink", "MATLAB GUIDE"],
+    "projects": ["liquid-level-control", "power-supply", "logic-security-system"]
+  },
+  {
+    "id": "mechanical",
+    "order": 8,
+    "group": { "en": "Mechanical design", "ar": "التصميم الميكانيكي" },
+    "items": ["SolidWorks parts and assemblies", "STL export"],
+    "projects": ["wire-bending-machine"]
+  },
+  {
+    "id": "web",
+    "order": 9,
+    "group": { "en": "Web", "ar": "الويب" },
+    "items": ["HTML", "CSS", "Astro", "AI-assisted development", "Lovable"],
+    "projects": ["maintenance-logbook"]
+  },
+  {
+    "id": "safety",
+    "order": 10,
+    "group": { "en": "Electrical safety", "ar": "السلامة الكهربائية" },
+    "items": ["Grounding and protection to international standards"],
+    "projects": []
+  }
+]

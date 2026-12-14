@@ -1,0 +1,36 @@
+---
+// The big title block at the top of every inner page.
+interface Props {
+  number: string;   // e.g. "02"
+  label: string;    // small mono label above the title
+  title: string;
+  intro?: string;
+}
+const { number, label, title, intro } = Astro.props;
+---
+<section class="page-header">
+  <div class="container grid">
+    <span class="num" aria-hidden="true">{number}</span>
+    <div class="text">
+      <p class="label" data-reveal>{label}</p>
+      <h1 data-reveal style="--delay: 80ms">{title}</h1>
+      {intro && <p class="intro" data-reveal style="--delay: 160ms">{intro}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-header { padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .grid { position: relative; }
+  .num {
+    position: absolute; inset-inline-end: var(--gutter); top: -0.15em;
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    font-weight: 800; font-size: var(--step-5); line-height: 1; color: var(--copper);
+    letter-spacing: -0.05em; pointer-events: none; direction: ltr;
+  }
+  .text { position: relative; max-width: 52rem; }
+  h1 { font-size: var(--step-4); margin-block: 0.4rem 1.2rem; }
+  .intro { font-size: var(--step-1); color: var(--text-soft); max-width: 40rem; }
+  @media (max-width: 640px) { .num { opacity: 0.35; } }
+</style>

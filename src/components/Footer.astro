@@ -1,0 +1,35 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <div>
+      <p class="big" aria-hidden="true">{site.brand}</p>
+      <p class="small">© {year} {site.name[lang]} · {t('footer.made')}</p>
+    </div>
+    <div>
+      <p class="label">{t('footer.links')}</p>
+      <SocialLinks lang={lang} />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--plum); color: var(--sand); padding-block: 3.5rem 2.5rem; margin-top: auto; }
+  .inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .big {
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    font-size: var(--step-4); font-weight: 800; line-height: 0.9; letter-spacing: -0.03em;
+    color: var(--copper); margin: 0 0 1rem; direction: ltr; text-align: start;
+  }
+  .small { font-size: var(--step--1); opacity: 0.85; margin: 0; }
+  .label { color: var(--olive); margin-bottom: 0.6rem; }
+  .site-footer :global(a:hover) { color: var(--copper); }
+</style>

@@ -1,0 +1,40 @@
+---
+// The "Let's work together" band used at the bottom of several pages.
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  text?: string;
+  buttonLabel?: string;
+  href?: string;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const title = Astro.props.title ?? t('cta.title');
+const text = Astro.props.text ?? t('cta.text');
+const buttonLabel = Astro.props.buttonLabel ?? t('cta.button');
+const href = Astro.props.href ?? `mailto:${site.email}`;
+---
+<section class="cta">
+  <div class="container inner" data-reveal>
+    <h2>{title}</h2>
+    <div class="side">
+      <p>{text}</p>
+      <a class="btn btn--primary" href={href}>
+        {buttonLabel} <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--copper); color: var(--plum); padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: end; }
+  h2 { font-size: var(--step-4); }
+  .side p { font-size: var(--step-1); }
+  .cta .btn--primary:hover { background: var(--sand); border-color: var(--sand); color: var(--plum); }
+  @media (max-width: 760px) { .inner { grid-template-columns: 1fr; } }
+</style>

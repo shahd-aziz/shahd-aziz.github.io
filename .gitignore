@@ -1,0 +1,26 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies (re-created by `npm install`)
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# Local Claude Code settings for this computer
+.claude/
+
+# Private working notes (research document, questions). Not part of the public website.
+content-research/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

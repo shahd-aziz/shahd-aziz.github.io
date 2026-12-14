@@ -1,0 +1,57 @@
+[
+  {
+    "id": "claude-mastery",
+    "title": { "en": "Claude Mastery Bootcamp", "ar": "معسكر إتقان Claude" },
+    "provider": { "en": "AI for Gulf", "ar": "AI for Gulf" },
+    "year": 2026,
+    "details": { "en": "12 hours", "ar": "12 ساعة" }
+  },
+  {
+    "id": "vibe-coding",
+    "title": { "en": "Vibe Coding Fundamentals", "ar": "أساسيات Vibe Coding" },
+    "provider": { "en": "AI for Gulf", "ar": "AI for Gulf" },
+    "year": 2026,
+    "details": { "en": "5 hours", "ar": "5 ساعات" }
+  },
+  {
+    "id": "solidworks",
+    "title": { "en": "SolidWorks", "ar": "SolidWorks" },
+    "provider": { "en": "Scientific Foundation for Women's Care", "ar": "المؤسسة العلمية لرعاية المرأة" },
+    "year": 2026
+  },
+  {
+    "id": "grounding",
+    "title": {
+      "en": "Grounding and Electrical Protection – International Standards",
+      "ar": "التأريض والحماية الكهربائية وفق المعايير الدولية"
+    },
+    "provider": { "en": "Yemen Engineers Syndicate, Hadramout", "ar": "نقابة المهندسين اليمنيين، حضرموت" },
+    "year": 2025,
+    "details": { "en": "15 hours", "ar": "15 ساعة" }
+  },
+  {
+    "id": "web-html",
+    "title": { "en": "Web Design and Programming – HTML", "ar": "تصميم وبرمجة الويب – HTML" },
+    "provider": { "en": "Sana'a University", "ar": "جامعة صنعاء" },
+    "year": 2024,
+    "details": { "en": "30 hours · Grade: Excellent", "ar": "30 ساعة · التقدير: ممتاز" }
+  },
+  {
+    "id": "arduino",
+    "title": { "en": "Introduction to Arduino", "ar": "مقدمة في Arduino" },
+    "provider": { "en": "Sana'a University", "ar": "جامعة صنعاء" },
+    "year": 2024
+  },
+  {
+    "id": "matlab",
+    "title": { "en": "Introduction to MATLAB", "ar": "مقدمة في MATLAB" },
+    "provider": { "en": "Sana'a University", "ar": "جامعة صنعاء" },
+    "year": 2024
+  },
+  {
+    "id": "cpp",
+    "title": { "en": "C++ Programming", "ar": "البرمجة بلغة C++" },
+    "provider": { "en": "Sana'a University", "ar": "جامعة صنعاء" },
+    "year": 2024
+  }
+]

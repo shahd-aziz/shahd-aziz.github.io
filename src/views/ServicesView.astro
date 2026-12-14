@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout lang={lang} path="/services" title={t('page.services.title')} description={t('page.services.intro')}>
+  <PageHeader number="06" label={t('page.services.label')} title={t('page.services.title')} intro={t('page.services.intro')} />
+
+  <section class="section">
+    <div class="container cards">
+      {services.map((s, i) => (
+        <article class={`card card--${i % 3}`} data-reveal style={`--delay:${i * 100}ms`}>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{s.data.title[lang]}</h2>
+          <p class="text">{s.data.text[lang]}</p>
+          <p class="label inc">{t('page.services.includes')}</p>
+          <ul>{s.data.includes[lang].map((item) => <li>{item}</li>)}</ul>
+          {s.data.note && <p class="note">{s.data.note[lang]}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CallToAction lang={lang} />
+</BaseLayout>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.2rem; }
+  .card { position: relative; overflow: hidden; border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: 0.6rem; transition: transform 400ms var(--ease); }
+  .card:hover { transform: translateY(-6px); }
+  .card--0 { background: var(--plum); color: var(--sand); }
+  .card--0 .label { color: var(--olive); }
+  .card--1 { background: var(--copper); color: var(--plum); }
+  .card--1 .label { color: var(--plum); }
+  .card--2 { background: var(--sand-deep); color: var(--plum); }
+  .num { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 800; font-size: var(--step-3); line-height: 1; opacity: 0.5; direction: ltr; text-align: start; }
+  h2 { font-size: var(--step-2); }
+  .text { font-size: var(--step-1); line-height: 1.45; }
+  .inc { margin: 0.4rem 0 0; }
+  ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
+  .note { margin-top: auto; padding-top: 1rem; font-size: 0.95rem; border-top: 1px solid currentColor; font-style: italic; }
+  :global(:root[lang='ar']) .note { font-style: normal; }
+</style>

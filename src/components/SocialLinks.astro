@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; large?: boolean }
+const { large = false } = Astro.props;
+
+const links = [
+  { href: `mailto:${site.email}`, label: site.email, icon: 'mail' as const },
+  { href: site.links.github, label: 'GitHub · shahd-aziz', icon: 'github' as const },
+  { href: site.links.instagram, label: 'Instagram · @shahd.tech', icon: 'instagram' as const },
+];
+---
+<ul class:list={['social', { large }]}>
+  {links.map((l) => (
+    <li>
+      <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined} target={l.href.startsWith('http') ? '_blank' : undefined}>
+        <Icon name={l.icon} size={large ? 26 : 20} />
+        <span dir="ltr">{l.label}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .social { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .social a { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .social a:hover span { text-decoration: underline; }
+  .large { gap: 1rem; }
+  .large a { font-size: var(--step-1); font-weight: 600; }
+</style>

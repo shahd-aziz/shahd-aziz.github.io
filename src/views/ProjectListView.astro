@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+
+interface Props { lang: Lang; direction: 'engineering' | 'web' }
+const { lang, direction } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(direction);
+const n = direction === 'engineering' ? '02' : '03';
+---
+<BaseLayout lang={lang} path={`/${direction}`} title={t(`page.${direction}.title`)} description={t(`page.${direction}.intro`)}>
+  <PageHeader number={n} label={t(`page.${direction}.label`)} title={t(`page.${direction}.title`)} intro={t(`page.${direction}.intro`)} />
+  <section class="section">
+    <div class="container">
+      <ProjectGrid lang={lang} projects={projects} />
+    </div>
+  </section>
+  <CallToAction lang={lang} />
+</BaseLayout>
